@@ -1,0 +1,138 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Learn practical website development at Laj Tech Academy in Ibadan, Oyo State, Nigeria.">
+  <title>Laj Tech Academy | Learn Web Development</title>
+  <style>
+    :root{--navy:#101b35;--blue:#2457d6;--cyan:#24c4d8;--ink:#182238;--muted:#64718a;--light:#f4f7fc;--white:#fff}
+    *{box-sizing:border-box} html{scroll-behavior:smooth} body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);line-height:1.6}
+    a{color:inherit;text-decoration:none}.container{width:min(1100px,92%);margin:auto}
+    header{background:rgba(16,27,53,.97);color:#fff;position:sticky;top:0;z-index:10}
+    .nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:800;font-size:1.18rem;letter-spacing:.2px}.brand span{color:var(--cyan)}
+    nav{display:flex;gap:24px;align-items:center}nav a{font-size:.94rem;color:#e8efff}nav a:hover{color:var(--cyan)}
+    .menu{display:none;background:none;border:1px solid #65718c;color:white;border-radius:8px;padding:8px 12px;font-size:1.2rem}
+    .hero{background:radial-gradient(circle at 85% 20%,#274a9b 0,transparent 32%),linear-gradient(130deg,#101b35,#172d5a);color:white;padding:92px 0 86px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+    .eyebrow{color:var(--cyan);font-weight:700;text-transform:uppercase;letter-spacing:2px;font-size:.78rem}
+    h1{font-size:clamp(2.5rem,6vw,4.5rem);line-height:1.07;margin:16px 0 20px;letter-spacing:-2px}
+    .hero p{font-size:1.1rem;color:#d9e4ff;max-width:620px}
+    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:28px}
+    .btn{display:inline-block;padding:13px 21px;border-radius:9px;font-weight:700;background:var(--cyan);color:#092039}
+    .btn.secondary{background:transparent;color:white;border:1px solid #91a6d8}
+    .code-card{background:#0b1328;border:1px solid #35466e;border-radius:18px;padding:22px;box-shadow:0 25px 60px #0005;transform:rotate(1.5deg)}
+    .dots{display:flex;gap:7px;margin-bottom:18px}.dots i{width:9px;height:9px;border-radius:50%;background:#ff6b6b}.dots i:nth-child(2){background:#ffd166}.dots i:nth-child(3){background:#06d6a0}
+    .code{font-family:Consolas,monospace;color:#c7d8ff;font-size:.92rem;white-space:pre-line}.code .tag{color:#55d6e8}.code .attr{color:#ffd166}.code .value{color:#9be7a5}
+    section{padding:76px 0}.section-head{text-align:center;max-width:680px;margin:0 auto 40px}.section-head h2{font-size:2.1rem;margin:8px 0}.section-head p{color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.card{padding:26px;border:1px solid #e2e8f2;border-radius:15px;background:white;box-shadow:0 8px 24px #172b4d08}
+    .icon{width:46px;height:46px;border-radius:12px;background:#e9f7fb;color:#126b86;display:grid;place-items:center;font-size:1.35rem;font-weight:800}
+    .card h3{margin:16px 0 7px}.card p{color:var(--muted);margin:0}
+    .about{background:var(--light)}.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}
+    .about h2{font-size:2.25rem;line-height:1.2}.about p{color:var(--muted)}
+    .ticks{padding:0;list-style:none}.ticks li{margin:12px 0}.ticks li:before{content:"✓";color:#078b9d;font-weight:bold;margin-right:10px}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{border-left:3px solid var(--cyan);padding:5px 0 5px 18px}.step strong{font-size:1.1rem}
+    .contact{background:linear-gradient(130deg,#101b35,#1e3c78);color:white}.contact .section-head p{color:#d4def4}.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
+    .contact-box{background:#ffffff12;border:1px solid #ffffff2b;border-radius:14px;padding:25px}.contact-box p{color:#e1e9fa}
+    .contact a:not(.btn){color:#8cebf2}.contact .btn{margin-top:10px}
+    footer{background:#0b1429;color:#aab7d1;padding:22px 0;text-align:center;font-size:.9rem}
+    @media(max-width:760px){.menu{display:block}nav{display:none;position:absolute;top:72px;left:0;right:0;background:#101b35;padding:18px 4%;flex-direction:column;align-items:flex-start}nav.open{display:flex}.hero{padding:68px 0}.hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}.code-card{max-width:520px}.cards,.steps{grid-template-columns:1fr}.section-head h2{font-size:1.8rem}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home">LAJ <span>TECH</span> ACADEMY</a>
+    <button class="menu" id="menuButton" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="navigation">
+      <a href="#home">Home</a><a href="#courses">What You'll Learn</a><a href="#about">About</a><a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="hero" id="home">
+    <div class="container hero-grid">
+      <div>
+        <div class="eyebrow">Build skills. Build the web.</div>
+        <h1>Turn your ideas into websites.</h1>
+        <p>Learn practical web development skills at Laj Tech Academy. Start with the foundations and grow your confidence by building real website projects.</p>
+        <div class="actions">
+          <a class="btn" href="https://wa.me/2349155669882?text=Hello%20Laj%20Tech%20Academy%2C%20I%20want%20to%20enquire%20about%20web%20development%20training.">Enquire on WhatsApp</a>
+          <a class="btn secondary" href="#courses">Explore the course</a>
+        </div>
+      </div>
+      <div class="code-card" aria-label="Sample website code illustration">
+        <div class="dots"><i></i><i></i><i></i></div>
+        <div class="code"><span class="tag">&lt;!DOCTYPE html&gt;</span>
+<span class="tag">&lt;html&gt;</span>
+  <span class="tag">&lt;h1&gt;</span>Hello, future developer!<span class="tag">&lt;/h1&gt;</span>
+  <span class="tag">&lt;p&gt;</span>
+    Your next idea starts here.
+  <span class="tag">&lt;/p&gt;</span>
+  <span class="tag">&lt;button</span> <span class="attr">class=</span><span class="value">"learn"</span><span class="tag">&gt;</span>
+    Start learning
+  <span class="tag">&lt;/button&gt;</span>
+<span class="tag">&lt;/html&gt;</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="courses">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Web development training</div><h2>Learn the skills to create websites</h2><p>Build a strong foundation in the three core technologies used to create modern websites.</p></div>
+      <div class="cards">
+        <article class="card"><div class="icon">HTML</div><h3>HTML</h3><p>Learn page structure, text, links, images, forms, tables and the essential elements of a website.</p></article>
+        <article class="card"><div class="icon">CSS</div><h3>CSS</h3><p>Style your pages with colours, typography, spacing, layouts, responsive design and attractive interfaces.</p></article>
+        <article class="card"><div class="icon">JS</div><h3>JavaScript</h3><p>Add interaction to websites with variables, functions, events, conditions and practical programming.</p></article>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="container about-grid">
+      <div><div class="eyebrow">About the academy</div><h2>Practical learning for tomorrow's web creators.</h2><p>Laj Tech Academy is focused on helping learners understand web development step by step. Our learning approach combines clear explanations with hands-on practice so students can apply what they learn.</p></div>
+      <div><h3>What to expect</h3><ul class="ticks"><li>Beginner-friendly lessons</li><li>Step-by-step practical exercises</li><li>Website projects and practice tasks</li><li>Guidance as you develop your skills</li></ul></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Your learning journey</div><h2>Start simple. Keep building.</h2><p>Follow a clear path from your first webpage to a complete responsive website.</p></div>
+      <div class="steps">
+        <div class="step"><strong>01. Learn the basics</strong><p>Understand HTML, CSS and the fundamentals of JavaScript.</p></div>
+        <div class="step"><strong>02. Practise by building</strong><p>Work on small tasks and combine your skills in real projects.</p></div>
+        <div class="step"><strong>03. Publish your website</strong><p>Prepare your project for the web and build your portfolio.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Get in touch</div><h2>Ready to start learning?</h2><p>Contact Laj Tech Academy for information about web development training.</p></div>
+      <div class="contact-grid">
+        <div class="contact-box"><h3>Visit or contact us</h3><p><strong>Address</strong><br>Aareonibon Estate, Zone 2, Akingbile, Moniya, Ibadan, Oyo State, Nigeria.</p><p><strong>WhatsApp</strong><br><a href="https://wa.me/2349155669882">+234 915 566 9882</a></p><a class="btn" href="https://wa.me/2349155669882?text=Hello%20Laj%20Tech%20Academy%2C%20please%20send%20me%20details%20about%20your%20web%20development%20training.">Message us on WhatsApp</a></div>
+        <div class="contact-box"><h3>Send an enquiry</h3><p>Tap the button below to open WhatsApp and tell us you are interested in learning web development.</p><a class="btn" href="https://wa.me/2349155669882?text=Hello%20Laj%20Tech%20Academy%2C%20I%20would%20like%20to%20know%20about%20your%20classes%2C%20fees%20and%20registration.">Ask about classes and registration</a></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="container">© <span id="year"></span> Laj Tech Academy. All rights reserved.</div></footer>
+<script>
+  const menuButton = document.getElementById('menuButton');
+  const navigation = document.getElementById('navigation');
+  menuButton.addEventListener('click', () => {
+    const opened = navigation.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', String(opened));
+  });
+  navigation.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
+    navigation.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+  }));
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
